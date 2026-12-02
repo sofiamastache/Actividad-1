@@ -6,7 +6,9 @@ def clean_sales(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df = df.drop_duplicates()
     df = df.dropna(subset=["date", "units", "sku"])
-    # aquí van más pasos de limpieza si los datos los necesitan
+    # Unidades negativas no son ventas válidas. Hoy no hay ninguna en el CSV,
+    # pero la regla protege cargas futuras.
+    df = df[df["units"] >= 0]
     return df
 
 
